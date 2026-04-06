@@ -179,7 +179,7 @@ def forwardHalfPass(ANFISObj, Xs):
 
         #layer two
         miAlloc = [[layerOne[x][ANFISObj.rules[row][x]] for x in range(len(ANFISObj.rules[0]))] for row in range(len(ANFISObj.rules))]
-        layerTwo = np.array([np.product(x) for x in miAlloc]).T
+        layerTwo = np.array([np.prod(x) for x in miAlloc]).T
         if pattern == 0:
             w = layerTwo
         else:
@@ -235,7 +235,7 @@ def backprop(ANFISObj, columnX, columns, theWSum, theW, theLayerFive):
                         fConsequent = np.dot(np.append(ANFISObj.X[rowX,:],1.),ANFISObj.consequents[((ANFISObj.X.shape[1] + 1) * consequent):(((ANFISObj.X.shape[1] + 1) * consequent) + (ANFISObj.X.shape[1] + 1)),colY])
                         acum = 0
                         if consequent in rulesWithAlpha:
-                            acum = dW_dAplha[np.where(rulesWithAlpha==consequent)] * theWSum[rowX]
+                            acum = dW_dAplha[np.where(rulesWithAlpha==consequent)].item() * theWSum[rowX]
 
                         acum = acum - theW[consequent,rowX] * np.sum(dW_dAplha)
                         acum = acum / theWSum[rowX]**2
